@@ -1,0 +1,16 @@
+[package]
+name = "fs-object-grid-layout"
+description = "FreeSynergy: the layout a person sets for a grid (hidden columns, their order and room) and the key of that layout, as a value kind of the object contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+keywords = ["layout", "grid", "settings"]
+categories = ["parser-implementations"]
+
+[dependencies]
+# The object contract: the kind implements `Kind`, the contract makes the object. The only FreeSynergy crate a value kind needs.
+fs-core-objects = { version = "0.11.0", registry = "freesynergy" }
