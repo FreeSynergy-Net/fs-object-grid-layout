@@ -25,6 +25,14 @@ fn two_programs_with_the_same_last_word_have_two_keys() {
 }
 
 #[test]
+fn the_key_is_case_sensitive() {
+    let upper = GridKey::new("net.example.Tasks", "a", "b").unwrap();
+    let lower = GridKey::new("net.example.tasks", "a", "b").unwrap();
+    assert_ne!(upper, lower);
+    assert_ne!(upper.as_str(), lower.as_str());
+}
+
+#[test]
 fn a_kind_id_that_is_none_is_refused() {
     for kind in [
         "",

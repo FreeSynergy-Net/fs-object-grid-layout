@@ -3,7 +3,8 @@
 //!
 //! Pattern: Value Object with a checked constructor – the key is `kind/frontend/grid`: the kind id the frontend extends AS WRITTEN (it is already
 //! unique and checked, so two programs never share a key; a display word is never part of a key), the id of the frontend and the id of the
-//! grid, the last two kebab words.
+//! grid, the last two kebab words. The key is case-sensitive: `net.example.Tasks` and `net.example.tasks` are two keys (a kind id is kept exactly as
+//! written, never folded).
 
 /// The most characters of one part of the key.
 pub const PART_MOST: usize = 128;
