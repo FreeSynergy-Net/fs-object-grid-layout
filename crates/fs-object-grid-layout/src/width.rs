@@ -13,3 +13,19 @@ pub enum ColumnWidth {
     /// A weight of the room the fixed columns leave over.
     Share(u16),
 }
+
+/// The least width a person may drag a column to, in logical pixels.
+pub const MIN_PX: u32 = 40;
+
+/// The most width a person may drag a column to, in logical pixels.
+pub const MAX_PX: u32 = 2000;
+
+impl ColumnWidth {
+    /// A fixed width of `pixels`, kept between [`MIN_PX`] and [`MAX_PX`]: a dragged border can neither make a column vanish nor push it off the
+    /// screen.
+    #[must_use]
+    pub fn fixed_clamped(pixels: u32) -> Self {
+        let kept = pixels.clamp(MIN_PX, MAX_PX);
+        Self::Fixed(u16::try_from(kept).unwrap_or(u16::MAX))
+    }
+}

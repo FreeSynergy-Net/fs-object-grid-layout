@@ -23,4 +23,4 @@ pub use key::{GridKey, KeyProblem, PART_MOST};
 pub use kind::GridLayoutKind;
 pub use layout::{COLUMN_ID_MOST, ColumnSetting, GridLayout, MOST_ENTRIES, column_id_fine};
 pub use text::{LayoutProblem, TEXT_MOST};
-pub use width::ColumnWidth;
+pub use width::{ColumnWidth, MAX_PX, MIN_PX};
