@@ -31,3 +31,10 @@ fn a_clamped_width_is_a_width_the_text_form_keeps() {
         Some(ColumnWidth::fixed_clamped(99_999))
     );
 }
+
+#[test]
+fn the_bounds_are_for_drags_the_reader_keeps_a_stored_width() {
+    let layout = GridLayout::parse("a width=5\nb width=65535\n").unwrap();
+    assert_eq!(layout.columns[0].width, Some(ColumnWidth::Fixed(5)));
+    assert_eq!(layout.columns[1].width, Some(ColumnWidth::Fixed(65_535)));
+}

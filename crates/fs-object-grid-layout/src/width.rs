@@ -22,7 +22,8 @@ pub const MAX_PX: u32 = 2000;
 
 impl ColumnWidth {
     /// A fixed width of `pixels`, kept between [`MIN_PX`] and [`MAX_PX`]: a dragged border can neither make a column vanish nor push it off the
-    /// screen.
+    /// screen. The bounds are for DRAGS only: the text reader keeps every whole width above zero that a stored layout carries (`width=5` stays 5),
+    /// and the code that draws a column keeps its own room within the table.
     #[must_use]
     pub fn fixed_clamped(pixels: u32) -> Self {
         let kept = pixels.clamp(MIN_PX, MAX_PX);
