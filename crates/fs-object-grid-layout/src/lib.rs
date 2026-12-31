@@ -8,7 +8,7 @@
 //! The kind declares: open marking, sight `Owner` (a layout is the person's own), AI ceiling `Read`. A weakening is a breaking change of the
 //! kind: the golden row in `tests/declaration.rs` turns red and forces the `VERSION` step in the same head.
 //!
-//! The crate depends on `fs-core-objects` only: no other kernel crate.
+//! The crate depends on `fs-object` only: no other kernel crate.
 
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
