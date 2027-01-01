@@ -1,3 +1,0 @@
-# CI patch by sha (tool step for a branch; NEVER on a landing head): the object contract at its tag v0.10.0 (the commit of the tag), until `fs-object` 0.10.0 is indexed.
-[patch.freesynergy]
-fs-object = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "057f1307a04087828d250832e2c181ed870f76ea" }
